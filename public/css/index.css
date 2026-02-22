@@ -5,6 +5,11 @@
   box-sizing: border-box;
 }
 
+/* Ocultar barra de desplazamiento para Chrome, Safari y Opera */
+::-webkit-scrollbar {
+  display: none;
+}
+
 @keyframes move-orb {
   0% {
     transform: translate(0, 0) scale(1);
@@ -32,6 +37,9 @@ body {
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
   text-align: justify;
+  /* Ocultar barra de desplazamiento para IE, Edge y Firefox */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 body::before {
@@ -58,62 +66,82 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* --- Barra de Navegación (Efecto Liquid Glass Mejorado) --- */
-#navbar {
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  width: 100%;
-  padding: 1rem 2rem;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  background: linear-gradient(
-    135deg,
-    rgba(10, 12, 18, 0.65),
-    rgba(10, 12, 18, 0.5)
-  );
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
-  
-  border-bottom: 1.5px solid rgba(255, 255, 255, 0.1);
-
-  transform: translateY(-100%);
-  transition: transform 0.4s ease-out;
-}
-
-#navbar-menu {
-  display: flex;
-  gap: 2rem;
-}
-
-#navbar a {
-  color: #e5e7eb;
-  font-weight: 500;
-  transition: color 0.3s ease;
-  /* Sombra sutil para mejorar la legibilidad sobre fondos claros */
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
-}
-
-#navbar a:hover {
-  color: #8cb4ff;
-}
-
-#mobile-menu-button {
-  display: none; /* Oculto en escritorio */
-  background: none;
-  border: none;
-  color: #e5e7eb;
-  font-size: 1.5rem;
-  cursor: pointer;
-  z-index: 1002;
-  -webkit-tap-highlight-color: transparent;
-}
-
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+}
+
+/* --- Navegación Timeline Lateral --- */
+#timeline-nav {
+  position: fixed;
+  top: 50%;
+  right: 2rem;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  z-index: 1000;
+}
+
+.timeline-line {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  right: 7px; /* Centra la línea de 2px en el punto de 16px */
+  width: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  z-index: -1;
+}
+
+.timeline-item {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+  position: relative;
+  cursor: pointer;
+}
+
+.timeline-text {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #9ca3af;
+  background: rgba(10, 12, 18, 0.8);
+  padding: 0.35rem 0.75rem;
+  border-radius: 8px;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  white-space: nowrap; /* Evita que el texto salte de línea */
+  
+  /* Animación */
+  opacity: 0;
+  transform: translateX(10px);
+  transition: all 0.3s ease;
+  pointer-events: none; 
+}
+
+.timeline-item:hover .timeline-text,
+.timeline-item.active .timeline-text {
+  opacity: 1;
+  transform: translateX(0);
+  color: #e5e7eb;
+}
+
+.timeline-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #08080d;
+  border: 2px solid #4b5563;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.timeline-item:hover .timeline-dot,
+.timeline-item.active .timeline-dot {
+  border-color: #8cb4ff;
+  background: #8cb4ff;
+  box-shadow: 0 0 12px rgba(139, 179, 255, 0.6);
+  transform: scale(1.2);
 }
 
 /* --- Estilos para Animación de Scroll --- */
@@ -136,7 +164,8 @@ html {
   justify-content: space-between;
   gap: 2rem;
   margin: 0 auto;
-  padding: 1rem 1.5rem 3rem; 
+  /* Margen superior grande para compensar que ya no hay navbar */
+  padding: 6rem 4rem 3rem 1.5rem; 
 }
 
 /* --- Bloque de Información del Header --- */
@@ -217,7 +246,7 @@ html {
 #project-section-container {
   max-width: 1152px;
   margin: 2.5rem auto 0 auto;
-  padding: 0 1.5rem;
+  padding: 0 4rem 0 1.5rem; /* Ajuste para dar espacio al timeline */
 }
 
 #project-section-container > h1 {
@@ -231,7 +260,8 @@ html {
 /* --- Tarjetas (Efecto Liquid Glass Mejorado) --- */
 #project-section,
 .experience-card,
-#skills-section {
+#skills-section,
+.cta-card {
   background: linear-gradient(
     135deg,
     rgba(255, 255, 255, 0.08) 0%,
@@ -247,7 +277,8 @@ html {
 
 #project-section:hover,
 .experience-card:hover,
-#skills-section:hover {
+#skills-section:hover,
+.cta-card:hover {
   box-shadow: inset 0 0 0 1px rgba(139, 179, 255, 0.4),
     0 10px 40px -5px rgba(0, 0, 0, 0.5);
   transform: translateY(-8px) scale(1.01);
@@ -256,8 +287,40 @@ html {
 .project-title-container {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 1rem;
   flex-wrap: wrap;
+}
+
+.project-action-links {
+  display: flex;
+  gap: 1rem;
+}
+
+.project-btn {
+  padding: 0.4rem 1rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: 0.3s;
+}
+
+.github-btn {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.demo-btn {
+  background: #3b82f6;
+  color: white;
+}
+
+.project-btn:hover {
+  transform: scale(1.05);
+  opacity: 0.9;
 }
 
 .project-github-link {
@@ -360,7 +423,7 @@ p.project-subtitle {
 #experience-section-container {
   max-width: 1152px;
   margin: 4rem auto 0 auto;
-  padding: 0 1.5rem;
+  padding: 0 4rem 0 1.5rem; /* Ajuste para dar espacio al timeline */
 }
 #experience-grid {
   display: grid;
@@ -400,7 +463,7 @@ p.project-subtitle {
 #skills-section-container {
   max-width: 1152px;
   margin: 4rem auto 0 auto;
-  padding: 0 1.5rem;
+  padding: 0 4rem 0 1.5rem; /* Ajuste para dar espacio al timeline */
 }
 #skills-section-container > h1 {
   font-size: 1.875rem;
@@ -412,7 +475,26 @@ p.project-subtitle {
 #skills-section {
   padding: 2.5rem;
 }
-#skills-grid {
+
+/* Estilos de las nuevas divisiones de Aptitudes */
+.skill-category-block {
+  margin-bottom: 3rem;
+}
+.skill-category-block:last-child {
+  margin-bottom: 0;
+}
+.skill-category-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #8cb4ff;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 0.75rem;
+}
+
+.skills-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
   gap: 1.5rem;
@@ -428,6 +510,10 @@ p.project-subtitle {
 .skill-item:hover {
   transform: scale(1.1) translateY(-3px);
 }
+.skill-icon {
+  color: #8cb4ff;
+  margin-bottom: 0.75rem;
+}
 .skill-name {
   font-weight: 600;
   color: white;
@@ -437,11 +523,60 @@ p.project-subtitle {
   color: #9ca3af;
 }
 
+/* --- CTA Section --- */
+#cta-section-container {
+  max-width: 1152px;
+  margin: 4rem auto 0 auto;
+  padding: 0 4rem 0 1.5rem;
+}
+
+.cta-card {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.cta-card h2 {
+  font-size: 2rem;
+  color: white;
+  margin: 0 0 1rem 0;
+}
+
+.cta-card p {
+  color: #b0b8c4;
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin-bottom: 2rem;
+}
+
+.cta-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: #3b82f6;
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px -3px rgba(59, 130, 246, 0.4);
+}
+
+.cta-button:hover {
+  background: #2563eb;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px -5px rgba(59, 130, 246, 0.6);
+  color: white; /* Sobrescribe el color hover por defecto de los links */
+}
+
 /* --- Footer --- */
 #footer-container {
   max-width: 1152px;
   margin: 4rem auto 0 auto;
-  padding: 2rem 1.5rem;
+  padding: 2rem 4rem 2rem 1.5rem; /* Ajuste para el timeline */
   text-align: center;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
@@ -452,9 +587,10 @@ p.project-subtitle {
   #project-section-container,
   #skills-section-container,
   #experience-section-container,
+  #cta-section-container,
   #footer-container {
     padding-left: 5%;
-    padding-right: 5%;
+    padding-right: 5rem; /* Asegura que el timeline no pise el contenido en pantallas medianas */
   }
 }
 @media (max-width: 1024px) {
@@ -472,6 +608,7 @@ p.project-subtitle {
   #header-container {
     flex-direction: column;
     text-align: center;
+    padding-top: 4rem; /* Un poco menos de espacio arriba en móvil */
   }
   #header-info p {
     text-align: justify;
@@ -489,62 +626,57 @@ p.project-subtitle {
   }
   #project-section,
   #skills-section,
-  .experience-card {
+  .experience-card,
+  .cta-card {
     padding: 2rem;
   }
-
-  #navbar {
-    justify-content: flex-start;
+  
+  /* --- AJUSTES TIMELINE EN MÓVIL --- */
+  #timeline-nav {
+    right: 0.75rem; /* Más pegado al borde derecho */
   }
-
-  /* --- [INICIO] CAMBIOS PARA ANIMACIÓN DEL MENÚ MÓVIL --- */
-  #navbar-menu {
-    display: flex; 
-    flex-direction: column;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background: rgba(8, 8, 13, 0.95);
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
-    justify-content: center;
-    align-items: center;
-    gap: 2.5rem;
-    z-index: 1001;
-    
-    /* Estado inicial (oculto) */
-    opacity: 0;
-    visibility: hidden;
-    transform: translateX(-100%);
-    /* Al CERRAR: animar transform/opacity, y LUEGO (tras 0.4s) ocultar. */
-    transition: transform 0.4s ease-out, opacity 0.4s ease-out, visibility 0s 0.4s;
+  
+  .timeline-text {
+    /* Posición absoluta para que no desplace los puntos ni el flexbox */
+    position: absolute;
+    right: 28px; /* Espacio exacto para no pisar el punto */
+    font-size: 0.7rem; /* Letra más pequeña */
+    padding: 0.25rem 0.5rem;
   }
-
-  #navbar-menu.is-active {
-    /* Estado final (visible) */
+  
+  /* Ocultamos los textos inactivos por completo */
+  .timeline-item:not(.active) .timeline-text {
+    display: none;
+  }
+  
+  /* Mostramos el texto SOLO si está activo */
+  .timeline-item.active .timeline-text {
+    display: block;
     opacity: 1;
-    visibility: visible;
     transform: translateX(0);
-    /* Al ABRIR: animar transform/opacity y hacer visible INMEDIATAMENTE (sin retraso). */
-    transition: transform 0.4s ease-out, opacity 0.4s ease-out, visibility 0s;
-  }
-  /* --- [FIN] CAMBIOS PARA ANIMACIÓN DEL MENÚ MÓVIL --- */
-
-  #navbar-menu a {
-    font-size: 1.5rem;
   }
 
-  #mobile-menu-button {
-    display: block; /* Muestra el botón de hamburguesa */
+  /* Ajustamos el margen del contenido para que no choque con el timeline */
+  #header-container,
+  #project-section-container,
+  #skills-section-container,
+  #experience-section-container,
+  #cta-section-container,
+  #footer-container {
+    padding-right: 3.5rem; 
+  }
+  
+  /* Ajuste para los botones en móvil para que no se apelotonen */
+  .project-title-container {
+    justify-content: center;
   }
 }
 
 @media (max-width: 589px) {
   #project-section:hover,
   .experience-card:hover,
-  #skills-section:hover {
+  #skills-section:hover,
+  .cta-card:hover {
     transform: translateY(-24px);
     box-shadow: inset 0 0 0 1px rgba(139, 179, 255, 0.4),
       0 8px 25px -5px rgba(0, 0, 0, 0.3);
