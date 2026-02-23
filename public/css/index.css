@@ -5,27 +5,16 @@
   box-sizing: border-box;
 }
 
-/* Ocultar barra de desplazamiento para Chrome, Safari y Opera */
 ::-webkit-scrollbar {
   display: none;
 }
 
 @keyframes move-orb {
-  0% {
-    transform: translate(0, 0) scale(1);
-  }
-  25% {
-    transform: translate(40vw, 20vh) scale(1.2);
-  }
-  50% {
-    transform: translate(10vw, 50vh) scale(0.8);
-  }
-  75% {
-    transform: translate(-30vw, 30vh) scale(1.1);
-  }
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
+  0% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(40vw, 20vh) scale(1.2); }
+  50% { transform: translate(10vw, 50vh) scale(0.8); }
+  75% { transform: translate(-30vw, 30vh) scale(1.1); }
+  100% { transform: translate(0, 0) scale(1); }
 }
 
 body {
@@ -37,7 +26,6 @@ body {
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
   text-align: justify;
-  /* Ocultar barra de desplazamiento para IE, Edge y Firefox */
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
@@ -50,11 +38,7 @@ body::before {
   width: 450px;
   height: 450px;
   z-index: -1;
-  background: radial-gradient(
-    circle,
-    rgba(59, 130, 246, 0.3),
-    transparent 65%
-  );
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.3), transparent 65%);
   border-radius: 50%;
   filter: blur(110px);
   animation: move-orb 30s infinite linear;
@@ -68,6 +52,11 @@ a {
 
 html {
   scroll-behavior: smooth;
+}
+
+/* --- Navegación Móvil --- */
+#mobile-header {
+  display: none;
 }
 
 /* --- Navegación Timeline Lateral --- */
@@ -86,7 +75,7 @@ html {
   position: absolute;
   top: 10px;
   bottom: 10px;
-  right: 7px; /* Centra la línea de 2px en el punto de 16px */
+  right: 7px;
   width: 2px;
   background: rgba(255, 255, 255, 0.1);
   z-index: -1;
@@ -111,9 +100,7 @@ html {
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
   border: 1px solid rgba(255, 255, 255, 0.05);
-  white-space: nowrap; /* Evita que el texto salte de línea */
-  
-  /* Animación */
+  white-space: nowrap;
   opacity: 0;
   transform: translateX(10px);
   transition: all 0.3s ease;
@@ -144,7 +131,7 @@ html {
   transform: scale(1.2);
 }
 
-/* --- Estilos para Animación de Scroll --- */
+/* --- Animación Scroll --- */
 .fade-in-section {
   opacity: 0;
   transform: translateY(25px);
@@ -156,7 +143,7 @@ html {
   transform: translateY(0);
 }
 
-/* --- Contenedor del Header --- */
+/* --- Header --- */
 #header-container {
   max-width: 1152px;
   display: flex;
@@ -164,11 +151,9 @@ html {
   justify-content: space-between;
   gap: 2rem;
   margin: 0 auto;
-  /* Margen superior grande para compensar que ya no hay navbar */
   padding: 6rem 4rem 3rem 1.5rem; 
 }
 
-/* --- Bloque de Información del Header --- */
 #header-info {
   display: flex;
   flex-direction: column;
@@ -196,7 +181,6 @@ html {
   color: #b0b8c4;
 }
 
-/* --- Enlaces de Contacto (Efecto Liquid Glass) --- */
 #header-links {
   display: flex;
   flex-wrap: wrap;
@@ -211,28 +195,22 @@ html {
   font-weight: 500;
   border-radius: 12px;
   transition: all 0.3s ease-out;
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.08),
-    rgba(255, 255, 255, 0.02)
-  );
-  -webkit-backdrop-filter: blur(10px);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
   backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
   border: none;
 }
 
 #header-links a:hover {
   transform: translateY(-4px);
-  box-shadow: inset 0 0 0 1px rgba(139, 179, 255, 0.5),
-        0 5px 15px -3px rgba(0, 0, 0, 0.3);
+  box-shadow: inset 0 0 0 1px rgba(139, 179, 255, 0.5), 0 5px 15px -3px rgba(0, 0, 0, 0.3);
 }
 
 #header-links a i {
   margin-right: 0.5rem;
 }
 
-/* --- Foto de Perfil --- */
 .photo-cv {
   width: 250px;
   height: 250px;
@@ -242,11 +220,11 @@ html {
   box-shadow: 0 0 30px -5px rgba(59, 130, 246, 0.3);
 }
 
-/* --- Sección de Proyecto Destacado --- */
+/* --- Proyectos --- */
 #project-section-container {
   max-width: 1152px;
   margin: 2.5rem auto 0 auto;
-  padding: 0 4rem 0 1.5rem; /* Ajuste para dar espacio al timeline */
+  padding: 0 4rem 0 1.5rem; 
 }
 
 #project-section-container > h1 {
@@ -257,18 +235,13 @@ html {
   color: white;
 }
 
-/* --- Tarjetas (Efecto Liquid Glass Mejorado) --- */
 #project-section,
 .experience-card,
 #skills-section,
 .cta-card {
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.08) 0%,
-    rgba(255, 255, 255, 0.02) 100%
-  );
-  -webkit-backdrop-filter: blur(24px);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
   backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
   border-radius: 1.75rem;
   padding: 2.5rem;
@@ -279,8 +252,7 @@ html {
 .experience-card:hover,
 #skills-section:hover,
 .cta-card:hover {
-  box-shadow: inset 0 0 0 1px rgba(139, 179, 255, 0.4),
-    0 10px 40px -5px rgba(0, 0, 0, 0.5);
+  box-shadow: inset 0 0 0 1px rgba(139, 179, 255, 0.4), 0 10px 40px -5px rgba(0, 0, 0, 0.5);
   transform: translateY(-8px) scale(1.01);
 }
 
@@ -323,38 +295,32 @@ html {
   opacity: 0.9;
 }
 
-.project-github-link {
-  color: #9ca3af;
-  font-size: 1.75rem;
-  transition: all 0.3s ease-out;
-}
-.project-github-link:hover {
-  color: #8cb4ff;
-  transform: scale(1.15) rotate(-5deg);
-}
-
 #project-section-info h1 {
   font-size: 1.5rem;
   color: #8cb4ff;
   margin: 0;
 }
+
 #project-section-info h3 {
   font-size: 0.9rem;
   font-weight: 500;
   color: #d1d5db;
   margin: 0.25rem 0 1rem 0;
 }
+
 #project-section-info p {
   margin-top: 1.5rem;
   line-height: 1.7;
   color: #b0b8c4;
 }
+
 p.project-subtitle {
   color: #d1d5db;
   font-weight: 600;
   margin-top: 2rem;
   margin-bottom: 0.5rem;
 }
+
 #project-section-info ul {
   list-style: disc;
   padding-left: 1.25rem;
@@ -363,8 +329,8 @@ p.project-subtitle {
   line-height: 1.8;
 }
 
-/* --- Sección de Tecnologías --- */
-#project-section-tech {
+#project-section-tech,
+.project-tech-tags {
   margin-top: 2rem;
   display: flex;
   flex-wrap: wrap;
@@ -382,31 +348,34 @@ p.project-subtitle {
   opacity: 0.9;
   transition: all 0.3s ease-out;
 }
+
 .tech-tag:hover {
   opacity: 1;
   transform: translateY(-3px);
   background-color: rgba(59, 130, 246, 0.25);
 }
 
-/* --- Galería de Imágenes del Proyecto --- */
 #project-section-gallery {
   margin-top: 2.5rem;
   padding-top: 2.5rem;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   width: 100%;
 }
+
 #project-section-gallery h4 {
   text-align: center;
   font-weight: 600;
   color: white;
   margin-bottom: 2rem;
 }
+
 .project-screenshots {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
   gap: 1.5rem;
 }
+
 .project-screenshots img {
   width: 220px;
   height: auto;
@@ -415,21 +384,24 @@ p.project-subtitle {
   border: 1px solid rgba(255, 255, 255, 0.08);
   transition: transform 0.3s ease-out;
 }
+
 .project-screenshots img:hover {
   transform: scale(1.05);
 }
 
-/* --- Sección de Experiencia y Formación --- */
+/* --- Experiencia --- */
 #experience-section-container {
   max-width: 1152px;
   margin: 4rem auto 0 auto;
-  padding: 0 4rem 0 1.5rem; /* Ajuste para dar espacio al timeline */
+  padding: 0 4rem 0 1.5rem; 
 }
+
 #experience-grid {
   display: grid;
   gap: 4rem;
   grid-template-columns: 1fr;
 }
+
 .experience-column h2 {
   font-size: 1.875rem;
   font-weight: 700;
@@ -437,21 +409,25 @@ p.project-subtitle {
   margin-bottom: 2rem;
   color: white;
 }
+
 .experience-card {
   padding: 2.5rem;
   margin-bottom: 2rem;
   text-align: left;
 }
+
 .experience-card h3 {
   font-size: 1.125rem;
   color: #8cb4ff;
   margin: 0;
 }
+
 .experience-card .experience-date {
   font-size: 0.875rem;
   color: #9ca3af;
   margin: 0.25rem 0 0.75rem 0;
 }
+
 .experience-card .experience-description {
   margin: 0;
   color: #b0b8c4;
@@ -459,12 +435,13 @@ p.project-subtitle {
   text-align: justify;
 }
 
-/* --- Sección de Aptitudes y Competencias --- */
+/* --- Aptitudes --- */
 #skills-section-container {
   max-width: 1152px;
   margin: 4rem auto 0 auto;
-  padding: 0 4rem 0 1.5rem; /* Ajuste para dar espacio al timeline */
+  padding: 0 4rem 0 1.5rem; 
 }
+
 #skills-section-container > h1 {
   font-size: 1.875rem;
   font-weight: 700;
@@ -472,17 +449,19 @@ p.project-subtitle {
   margin-bottom: 2rem;
   color: white;
 }
+
 #skills-section {
   padding: 2.5rem;
 }
 
-/* Estilos de las nuevas divisiones de Aptitudes */
 .skill-category-block {
   margin-bottom: 3rem;
 }
+
 .skill-category-block:last-child {
   margin-bottom: 0;
 }
+
 .skill-category-title {
   font-size: 1.25rem;
   font-weight: 600;
@@ -500,6 +479,7 @@ p.project-subtitle {
   gap: 1.5rem;
   text-align: center;
 }
+
 .skill-item {
   display: flex;
   flex-direction: column;
@@ -507,17 +487,21 @@ p.project-subtitle {
   padding: 0.5rem;
   transition: transform 0.2s ease-out;
 }
+
 .skill-item:hover {
   transform: scale(1.1) translateY(-3px);
 }
+
 .skill-icon {
   color: #8cb4ff;
   margin-bottom: 0.75rem;
 }
+
 .skill-name {
   font-weight: 600;
   color: white;
 }
+
 .skill-category {
   font-size: 0.75rem;
   color: #9ca3af;
@@ -569,106 +553,158 @@ p.project-subtitle {
   background: #2563eb;
   transform: translateY(-3px);
   box-shadow: 0 8px 25px -5px rgba(59, 130, 246, 0.6);
-  color: white; /* Sobrescribe el color hover por defecto de los links */
+  color: white; 
 }
 
 /* --- Footer --- */
 #footer-container {
   max-width: 1152px;
   margin: 4rem auto 0 auto;
-  padding: 2rem 4rem 2rem 1.5rem; /* Ajuste para el timeline */
+  padding: 2rem 4rem 2rem 1.5rem; 
   text-align: center;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 /* --- Media Queries --- */
 @media (max-width: 1152px) {
-  #header-container,
+  #header-container {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
   #project-section-container,
   #skills-section-container,
   #experience-section-container,
   #cta-section-container,
   #footer-container {
     padding-left: 5%;
-    padding-right: 5rem; /* Asegura que el timeline no pise el contenido en pantallas medianas */
+    padding-right: 5rem; 
   }
 }
+
 @media (max-width: 1024px) {
   .photo-cv {
     width: 200px;
     height: 200px;
   }
 }
+
 @media (min-width: 768px) {
   #experience-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
 @media (max-width: 768px) {
+  #mobile-header {
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(8, 8, 13, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem 0;
+  }
+
+  .mobile-nav-links {
+    display: flex;
+    width: 100%;
+    justify-content: space-evenly;
+    align-items: center;
+    padding: 0 0.5rem;
+  }
+
+  .mobile-item {
+    color: #9ca3af;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: color 0.3s ease;
+  }
+
+  .mobile-item:hover,
+  .mobile-item.active {
+    color: #8cb4ff;
+  }
+
+  #timeline-nav {
+    display: none !important;
+  }
+
   #header-container {
     flex-direction: column;
     text-align: center;
-    padding-top: 4rem; /* Un poco menos de espacio arriba en móvil */
-  }
-  #header-info p {
-    text-align: justify;
-  }
-  #header-links {
-    justify-content: center;
-  }
-  .photo-cv {
-    width: 180px;
-    height: 180px;
-    margin-top: 1rem;
-  }
-  #experience-grid {
-    gap: 2rem;
-  }
-  #project-section,
-  #skills-section,
-  .experience-card,
-  .cta-card {
-    padding: 2rem;
+    padding-top: 7rem; 
+    padding-left: 1.5rem;
+    padding-right: 1.5rem; 
   }
   
-  /* --- AJUSTES TIMELINE EN MÓVIL --- */
-  #timeline-nav {
-    right: 0.75rem; /* Más pegado al borde derecho */
-  }
-  
-  .timeline-text {
-    /* Posición absoluta para que no desplace los puntos ni el flexbox */
-    position: absolute;
-    right: 28px; /* Espacio exacto para no pisar el punto */
-    font-size: 0.7rem; /* Letra más pequeña */
-    padding: 0.25rem 0.5rem;
-  }
-  
-  /* Ocultamos los textos inactivos por completo */
-  .timeline-item:not(.active) .timeline-text {
-    display: none;
-  }
-  
-  /* Mostramos el texto SOLO si está activo */
-  .timeline-item.active .timeline-text {
-    display: block;
-    opacity: 1;
-    transform: translateX(0);
-  }
-
-  /* Ajustamos el margen del contenido para que no choque con el timeline */
-  #header-container,
   #project-section-container,
   #skills-section-container,
   #experience-section-container,
   #cta-section-container,
   #footer-container {
-    padding-right: 3.5rem; 
+    padding-left: 1.5rem;
+    padding-right: 1.5rem; 
+  }
+
+  .project-title-container {
+    flex-direction: column; 
+    gap: 1.5rem; 
+  }
+
+  #project-section-info h3 {
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .project-tech-tags {
+    justify-content: center; 
+    margin-top: 1.5rem;
+  }
+
+  #header-info p,
+  .experience-description,
+  #project-section-info p {
+    text-align: center;
   }
   
-  /* Ajuste para los botones en móvil para que no se apelotonen */
-  .project-title-container {
+  #project-section-info ul {
+    list-style-position: inside; 
+    padding-left: 0;
+    text-align: center;
+  }
+
+  .skill-category-title, 
+  .experience-card,
+  #project-section-info {
+    text-align: center;
+  }
+  
+  #header-links {
     justify-content: center;
+  }
+  
+  .photo-cv {
+    width: 180px;
+    height: 180px;
+    margin-top: 1rem;
+  }
+  
+  #experience-grid {
+    gap: 2rem;
+  }
+  
+  #project-section,
+  #skills-section,
+  .experience-card,
+  .cta-card {
+    padding: 2rem;
   }
 }
 
@@ -677,14 +713,17 @@ p.project-subtitle {
   .experience-card:hover,
   #skills-section:hover,
   .cta-card:hover {
-    transform: translateY(-24px);
-    box-shadow: inset 0 0 0 1px rgba(139, 179, 255, 0.4),
-      0 8px 25px -5px rgba(0, 0, 0, 0.3);
+    transform: translateY(-12px); 
+    box-shadow: inset 0 0 0 1px rgba(139, 179, 255, 0.4), 0 8px 25px -5px rgba(0, 0, 0, 0.3);
   }
 }
 
 @media (max-width: 480px) {
   #header-info h1 {
     font-size: 2.2rem;
+  }
+  
+  .mobile-item {
+    font-size: 0.75rem; 
   }
 }

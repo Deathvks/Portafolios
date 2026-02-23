@@ -4,6 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initScrollAnimations();
   initPhoneCopy();
   initTimelineNavigation();
+  initMobileHeader();
 });
 
 // --- Animación de secciones al hacer scroll ---
@@ -43,7 +44,7 @@ function initPhoneCopy() {
   });
 }
 
-// --- Pequeña utilidad para notificaciones ---
+// --- Utilidad para notificaciones ---
 function showNotification(message) {
   const notification = document.createElement("div");
   notification.textContent = message;
@@ -67,13 +68,11 @@ function showNotification(message) {
 
   document.body.appendChild(notification);
 
-  // Animar entrada
   setTimeout(() => {
     notification.style.opacity = "1";
     notification.style.transform = "translate(-50%, 0)";
   }, 20);
 
-  // Animar salida y eliminar
   setTimeout(() => {
     notification.style.opacity = "0";
     notification.style.transform = "translate(-50%, 10px)";
@@ -84,46 +83,86 @@ function showNotification(message) {
 // --- Lógica de la navegación lateral (Timeline) ---
 function initTimelineNavigation() {
   const timelineItems = document.querySelectorAll("#timeline-nav .timeline-item");
-  // Seleccionamos las secciones específicas a las que apunta la línea de tiempo
   const sections = document.querySelectorAll("#header-container, #project-section-container, #skills-section-container, #experience-section-container");
 
   if (timelineItems.length === 0 || sections.length === 0) return;
 
-  // 1. Scroll suave al hacer clic en un punto del timeline
   timelineItems.forEach((item) => {
     item.addEventListener("click", (e) => {
       e.preventDefault();
-      const targetId = item.getAttribute("href");
-      const targetSection = document.querySelector(targetId);
-      if (targetSection) {
-        targetSection.scrollIntoView({ behavior: "smooth" });
-      }
+      const targetSection = document.querySelector(item.getAttribute("href"));
+      if (targetSection) targetSection.scrollIntoView({ behavior: "smooth" });
     });
   });
 
-  // 2. Resaltar el punto activo comprobando la posición real del scroll
   window.addEventListener("scroll", () => {
-    let currentSectionId = "header-container"; // Por defecto, el inicio
+    let currentSectionId = "header-container";
 
     sections.forEach((section) => {
-      const sectionTop = section.offsetTop;
-      
-      // Si el usuario ha bajado lo suficiente para que la sección asome
-      // (ajustamos un tercio de la altura de la pantalla para activarlo antes)
-      if (window.scrollY >= sectionTop - window.innerHeight / 3) {
+      if (window.scrollY >= section.offsetTop - window.innerHeight / 3) {
         currentSectionId = section.getAttribute("id");
       }
     });
 
-    // Actualizamos las clases visuales de los puntos
     timelineItems.forEach((item) => {
-      item.classList.remove("active");
-      if (item.getAttribute("href") === `#${currentSectionId}`) {
-        item.classList.add("active");
-      }
+      item.classList.toggle("active", item.getAttribute("href") === `#${currentSectionId}`);
     });
   });
   
-  // Disparamos el evento una vez al cargar para marcar la sección inicial correcta
   window.dispatchEvent(new Event("scroll"));
+}
+
+// --- Lógica de la navegación en Móvil ---
+function initMobileHeader() {
+  const mobileHeader = document.getElementById("mobile-header");
+  const mobileItems = document.querySelectorAll(".mobile-item");
+  const sections = document.querySelectorAll("#header-container, #project-section-container, #skills-section-container, #experience-section-container");
+
+  if (!mobileHeader) return;
+
+  mobileHeader.style.transition = "transform 0.3s ease-in-out";
+  let lastScrollY = window.scrollY;
+
+  // Manejar Scroll: ocultar/mostrar y resaltar menú activo
+  window.addEventListener("scroll", () => {
+    const currentScrollY = window.scrollY;
+
+    // Ocultar si bajamos (y no estamos arriba del todo), mostrar si subimos
+    if (currentScrollY > lastScrollY && currentScrollY > 70) {
+      mobileHeader.style.transform = "translateY(-100%)";
+    } else {
+      mobileHeader.style.transform = "translateY(0)";
+    }
+    lastScrollY = currentScrollY;
+
+    // Resaltar sección activa
+    let currentSectionId = "header-container";
+    sections.forEach((section) => {
+      if (currentScrollY >= section.offsetTop - window.innerHeight / 3) {
+        currentSectionId = section.getAttribute("id");
+      }
+    });
+
+    mobileItems.forEach((item) => {
+      item.classList.toggle("active", item.getAttribute("href") === `#${currentSectionId}`);
+    });
+  });
+
+  // Navegación fluida con offset para que el header no tape el título
+  mobileItems.forEach((item) => {
+    item.addEventListener("click", (e) => {
+      e.preventDefault();
+      const targetSection = document.querySelector(item.getAttribute("href"));
+
+      if (targetSection) {
+        const headerOffset = 70; // Altura aproximada del nav en móvil
+        const offsetPosition = targetSection.getBoundingClientRect().top + window.scrollY - headerOffset;
+
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: "smooth"
+        });
+      }
+    });
+  });
 }
