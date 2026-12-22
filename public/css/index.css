@@ -81,7 +81,8 @@ p {
   margin: 0;
 }
 
-a {
+a,
+button {
   color: inherit;
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
@@ -801,6 +802,7 @@ img {
   padding: 20px 24px;
   background: transparent;
   border: none;
+  outline: none;
   cursor: pointer;
   text-align: left;
   font-family: var(--font-body);
@@ -808,6 +810,23 @@ img {
   font-weight: 500;
   letter-spacing: -0.01em;
   color: var(--color-ink);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.accordion-trigger:hover,
+.accordion-trigger:active,
+.accordion-trigger:focus {
+  background: transparent;
+  outline: none;
+}
+
+.accordion-trigger:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--color-iris-blue);
+  border-radius: var(--radius-md);
 }
 
 .accordion-icon {
