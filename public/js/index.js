@@ -7,20 +7,41 @@ document.addEventListener("DOMContentLoaded", () => {
   initPhoneCopy();
 });
 
-// --- Frosted daylight navbar on scroll + active section tracking ---
+// --- Hide header on scroll down, reveal on scroll up + active section ---
 function initStickyNav() {
   const nav = document.getElementById("site-nav");
   const links = document.querySelectorAll(".nav-link");
   const sections = document.querySelectorAll("main section[id]");
+  const cvDropdown = document.getElementById("cv-dropdown");
+  const mobileMenu = document.getElementById("nav-links");
 
   if (!nav) return;
 
+  let lastScrollY = window.scrollY;
+  const threshold = 6;
+
   const update = () => {
-    nav.classList.toggle("scrolled", window.scrollY > 16);
+    const currentY = Math.max(window.scrollY, 0);
+    const delta = currentY - lastScrollY;
+    const isMenuOpen =
+      (cvDropdown && cvDropdown.classList.contains("open")) ||
+      (mobileMenu && mobileMenu.classList.contains("open"));
+
+    nav.classList.toggle("scrolled", currentY > 16);
+
+    if (currentY <= 72 || isMenuOpen) {
+      nav.classList.remove("nav-hidden");
+    } else if (delta > threshold) {
+      nav.classList.add("nav-hidden");
+    } else if (delta < -threshold) {
+      nav.classList.remove("nav-hidden");
+    }
+
+    lastScrollY = currentY;
 
     let currentId = "";
     sections.forEach((section) => {
-      if (window.scrollY >= section.offsetTop - window.innerHeight * 0.35) {
+      if (currentY >= section.offsetTop - window.innerHeight * 0.35) {
         currentId = section.id;
       }
     });
@@ -65,21 +86,47 @@ function initMobileMenu() {
   });
 }
 
-// --- Navbar dual CV dropdown ---
+// --- Navbar dual CV dropdown (instant click + smooth desktop hover) ---
 function initCvDropdown() {
   const dropdown = document.getElementById("cv-dropdown");
   const trigger = document.getElementById("cv-dropdown-trigger");
   const menu = document.getElementById("cv-dropdown-menu");
   if (!dropdown || !trigger || !menu) return;
 
+  let closeTimer = null;
+  let openedByHoverAt = 0;
+  const canHover = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
   const setOpen = (isOpen) => {
+    clearTimeout(closeTimer);
     dropdown.classList.toggle("open", isOpen);
     trigger.setAttribute("aria-expanded", String(isOpen));
   };
 
+  if (canHover) {
+    dropdown.addEventListener("pointerenter", () => {
+      clearTimeout(closeTimer);
+      if (!dropdown.classList.contains("open")) {
+        openedByHoverAt = Date.now();
+        setOpen(true);
+      }
+    });
+
+    dropdown.addEventListener("pointerleave", () => {
+      closeTimer = setTimeout(() => setOpen(false), 140);
+    });
+  }
+
   trigger.addEventListener("click", (event) => {
+    event.preventDefault();
     event.stopPropagation();
-    setOpen(!dropdown.classList.contains("open"));
+    const isOpen = dropdown.classList.contains("open");
+    // If hover just opened it, clicking keeps it open instead of immediately shutting it
+    if (isOpen && Date.now() - openedByHoverAt < 400) {
+      openedByHoverAt = 0;
+      return;
+    }
+    setOpen(!isOpen);
   });
 
   menu.querySelectorAll("a").forEach((item) => {
