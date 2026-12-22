@@ -314,6 +314,11 @@ img {
   user-select: none;
 }
 
+.cv-dropdown-trigger i,
+.nav-toggle i {
+  pointer-events: none;
+}
+
 .cv-dropdown-trigger:hover {
   transform: none;
 }

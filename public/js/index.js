@@ -61,72 +61,56 @@ function initMobileMenu() {
   const menu = document.getElementById("nav-links");
   if (!toggle || !menu) return;
 
-  const closeMenu = () => {
-    menu.classList.remove("open");
-    toggle.setAttribute("aria-expanded", "false");
-    toggle.innerHTML = '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
+  const icon = toggle.querySelector("i");
+
+  const setOpen = (isOpen) => {
+    menu.classList.toggle("open", isOpen);
+    toggle.setAttribute("aria-expanded", String(isOpen));
+    if (icon) {
+      icon.classList.toggle("fa-bars", !isOpen);
+      icon.classList.toggle("fa-xmark", isOpen);
+    }
   };
 
-  toggle.addEventListener("click", () => {
-    const isOpen = menu.classList.toggle("open");
-    toggle.setAttribute("aria-expanded", String(isOpen));
-    toggle.innerHTML = isOpen
-      ? '<i class="fa-solid fa-xmark" aria-hidden="true"></i>'
-      : '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
+  toggle.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    setOpen(!menu.classList.contains("open"));
   });
 
   menu.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", closeMenu);
+    link.addEventListener("click", () => setOpen(false));
   });
 
   document.addEventListener("click", (event) => {
     if (!menu.contains(event.target) && !toggle.contains(event.target)) {
-      closeMenu();
+      setOpen(false);
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      setOpen(false);
     }
   });
 }
 
-// --- Navbar dual CV dropdown (instant click + smooth desktop hover) ---
+// --- Navbar dual CV dropdown (instant, deterministic click toggle) ---
 function initCvDropdown() {
   const dropdown = document.getElementById("cv-dropdown");
   const trigger = document.getElementById("cv-dropdown-trigger");
   const menu = document.getElementById("cv-dropdown-menu");
   if (!dropdown || !trigger || !menu) return;
 
-  let closeTimer = null;
-  let openedByHoverAt = 0;
-  const canHover = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-
   const setOpen = (isOpen) => {
-    clearTimeout(closeTimer);
     dropdown.classList.toggle("open", isOpen);
     trigger.setAttribute("aria-expanded", String(isOpen));
   };
 
-  if (canHover) {
-    dropdown.addEventListener("pointerenter", () => {
-      clearTimeout(closeTimer);
-      if (!dropdown.classList.contains("open")) {
-        openedByHoverAt = Date.now();
-        setOpen(true);
-      }
-    });
-
-    dropdown.addEventListener("pointerleave", () => {
-      closeTimer = setTimeout(() => setOpen(false), 140);
-    });
-  }
-
   trigger.addEventListener("click", (event) => {
     event.preventDefault();
     event.stopPropagation();
-    const isOpen = dropdown.classList.contains("open");
-    // If hover just opened it, clicking keeps it open instead of immediately shutting it
-    if (isOpen && Date.now() - openedByHoverAt < 400) {
-      openedByHoverAt = 0;
-      return;
-    }
-    setOpen(!isOpen);
+    setOpen(!dropdown.classList.contains("open"));
   });
 
   menu.querySelectorAll("a").forEach((item) => {
