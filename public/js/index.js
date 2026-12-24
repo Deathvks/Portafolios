@@ -140,6 +140,7 @@ function initScrollAnimations() {
     return;
   }
 
+  // Use threshold: 0 so very tall sections (e.g. #proyectos on mobile) still trigger
   const observer = new IntersectionObserver(
     (entries, obs) => {
       entries.forEach((entry) => {
@@ -149,10 +150,17 @@ function initScrollAnimations() {
         }
       });
     },
-    { threshold: 0.08 }
+    { threshold: 0, rootMargin: "0px 0px -24px 0px" }
   );
 
-  sections.forEach((section) => observer.observe(section));
+  sections.forEach((section) => {
+    const rect = section.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      section.classList.add("visible");
+    } else {
+      observer.observe(section);
+    }
+  });
 }
 
 // --- Smooth FAQ-style accordions (grid-template-rows transition) ---
