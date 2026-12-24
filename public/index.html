@@ -107,7 +107,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Inter:wght@500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
     crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <link rel="stylesheet" href="css/index.css?v=20261222" />
+  <link rel="stylesheet" href="css/index.css?v=20261224" />
   <link rel="icon" href="img/fotocv.jpg" type="image/jpeg" />
   <title>Dylan Suárez | Desarrollador Web Full-Stack y Técnico de Sistemas IT</title>
 </head>
@@ -315,38 +315,92 @@
 
             <div class="feature-grid">
               <div class="feature-tile">
-                <h4>Dashboard interactivo y gamificado</h4>
-                <p>Panel central (Bento Grid) que resume métricas de salud y progreso. Incluye comunidad con retos, sistema de niveles, puntos de experiencia (XP) y rachas gestionados en tiempo real con WebSockets.</p>
+                <div class="feature-tile-head">
+                  <h4>Dashboard gamificado, entrenamiento y rutinas</h4>
+                  <p>Panel central con niveles, experiencia (XP) y rachas en tiempo real, registro de ejercicios con sobrecarga progresiva y planificación de volumen muscular semanal para detectar grupos retrasados.</p>
+                </div>
                 <div class="feature-shots">
-                  <img src="img/dashboard.jpeg" alt="Pro Fitness Glass - Dashboard principal de entrenamiento" loading="lazy" decoding="async" />
-                  <img src="img/evolucion.jpeg" alt="Pro Fitness Glass - Gráfico de evolución y progreso" loading="lazy" decoding="async" />
+                  <figure class="feature-shot">
+                    <img src="img/mockups/01_dashboard.webp" width="600" height="1067" alt="Pro Fitness Glass - Panel inteligente con nivel, XP, racha semanal, resumen y reto activo" loading="lazy" decoding="async" />
+                    <figcaption>
+                      <strong>Dashboard inteligente</strong>
+                      <span>Nivel, XP, racha semanal, resumen, último récord y retos activos en una sola pantalla.</span>
+                    </figcaption>
+                  </figure>
+                  <figure class="feature-shot">
+                    <img src="img/mockups/02_entrenamiento.webp" width="600" height="1067" alt="Pro Fitness Glass - Seguimiento de entrenamiento con sobrecarga progresiva, 1RM estimado y alerta de estancamiento" loading="lazy" decoding="async" />
+                    <figcaption>
+                      <strong>Sobrecarga progresiva</strong>
+                      <span>Series y repeticiones con 1RM estimado y avisos automáticos si repites la misma carga.</span>
+                    </figcaption>
+                  </figure>
+                  <figure class="feature-shot">
+                    <img src="img/mockups/05_rutinas.webp" width="600" height="1067" alt="Pro Fitness Glass - Planificación de rutinas por volumen muscular semanal" loading="lazy" decoding="async" />
+                    <figcaption>
+                      <strong>Volumen muscular semanal</strong>
+                      <span>Rutinas activas, series directas e indirectas por músculo y recomendaciones de ajuste.</span>
+                    </figcaption>
+                  </figure>
                 </div>
               </div>
 
               <div class="feature-tile">
-                <h4>Tracking de entrenamiento y salud</h4>
-                <p>Rutinas personalizadas, registro de series, pesos y récords con sobrecarga progresiva, calculadora de 1RM, cardio, mapa de calor muscular y análisis de comidas, calorías y macros asistido por IA.</p>
+                <div class="feature-tile-head">
+                  <h4>Mapa muscular, analítica de fuerza y cardio GPS</h4>
+                  <p>Seguimiento visual del rendimiento: distribución de carga por cada músculo, evolución histórica de peso real y 1RM estimado, y registro de salidas de cardio con seguimiento GPS en directo.</p>
+                </div>
                 <div class="feature-shots">
-                  <img src="img/mapa_muscular.jpeg" alt="Pro Fitness Glass - Mapa de calor muscular" loading="lazy" decoding="async" />
-                  <img src="img/nutricion.jpeg" alt="Pro Fitness Glass - Análisis de nutrición y macronutrientes" loading="lazy" decoding="async" />
-                  <img src="img/graficas.jpeg" alt="Pro Fitness Glass - Gráficas estadísticas de progreso" loading="lazy" decoding="async" />
+                  <figure class="feature-shot">
+                    <img src="img/mockups/04_mapa_muscular.webp" width="600" height="1067" alt="Pro Fitness Glass - Mapa de calor muscular interactivo frente y espalda" loading="lazy" decoding="async" />
+                    <figcaption>
+                      <strong>Mapa de calor muscular</strong>
+                      <span>Silueta interactiva frente/espalda que muestra la carga por músculo (bajo, medio, alto y máximo).</span>
+                    </figcaption>
+                  </figure>
+                  <figure class="feature-shot">
+                    <img src="img/mockups/07_progreso.webp" width="600" height="1067" alt="Pro Fitness Glass - Analítica de fuerza con gráficas de peso real, 1RM estimado y récords PR" loading="lazy" decoding="async" />
+                    <figcaption>
+                      <strong>Analítica de fuerza y 1RM</strong>
+                      <span>Gráficas de carga real, 1RM estimado, récords personales (PR) y detección de estancamientos.</span>
+                    </figcaption>
+                  </figure>
+                  <figure class="feature-shot">
+                    <img src="img/mockups/06_gps_cardio.webp" width="600" height="1067" alt="Pro Fitness Glass - Seguimiento de rutas de cardio con GPS a pantalla completa" loading="lazy" decoding="async" />
+                    <figcaption>
+                      <strong>Cardio GPS en directo</strong>
+                      <span>Ruta en mapa a pantalla completa con distancia, ritmo por km, tiempo y calorías al instante.</span>
+                    </figcaption>
+                  </figure>
                 </div>
               </div>
 
               <div class="feature-tile">
-                <h4>Funciones sociales, Stories e IA</h4>
-                <p>Sistema para compartir récords personales convirtiendo vistas de React a PNG (html-to-image), red social interna con Stories, retos y Squads, e IA para rutinas, nutrición y moderación automática (TensorFlow).</p>
-                <div class="feature-shots">
-                  <img src="img/social.jpeg" alt="Pro Fitness Glass - Stories, retos y funciones sociales" loading="lazy" decoding="async" />
+                <div class="feature-tile-head">
+                  <h4>Nutrición, comunidad y diseño Liquid Glass</h4>
+                  <p>Control diario de alimentación, agua y creatina asistido por IA, red social con historias, rankings y gimnasios (moderada con TensorFlow) y personalización de temas. Todo respaldado por autenticación JWT con 2FA (TOTP), compresión WebP y soporte directo en producción.</p>
                 </div>
-              </div>
-
-              <div class="feature-tile">
-                <h4>Seguridad, perfil y soporte</h4>
-                <p>Autenticación JWT con 2FA (TOTP), personalización con temas dinámicos, compresión automática de imágenes a WebP en servidor y mantenimiento continuo con atención directa a usuarios en producción.</p>
                 <div class="feature-shots">
-                  <img src="img/perfil.jpeg" alt="Pro Fitness Glass - Perfil del usuario" loading="lazy" decoding="async" />
-                  <img src="img/ajustes.jpeg" alt="Pro Fitness Glass - Ajustes y seguridad 2FA" loading="lazy" decoding="async" />
+                  <figure class="feature-shot">
+                    <img src="img/mockups/03_nutricion.webp" width="600" height="1067" alt="Pro Fitness Glass - Registro diario de nutrición, macros, agua y creatina" loading="lazy" decoding="async" />
+                    <figcaption>
+                      <strong>Nutrición, agua y creatina</strong>
+                      <span>Control rápido de hidratación, tomas de creatina, comidas y macros diarios.</span>
+                    </figcaption>
+                  </figure>
+                  <figure class="feature-shot">
+                    <img src="img/mockups/08_comunidad.webp" width="600" height="1067" alt="Pro Fitness Glass - Comunidad con muro global, gimnasio, historias y ranking de amigos" loading="lazy" decoding="async" />
+                    <figcaption>
+                      <strong>Comunidad y gimnasios</strong>
+                      <span>Historias, muro global y de tu gimnasio, ranking de amigos y retos en tiempo real.</span>
+                    </figcaption>
+                  </figure>
+                  <figure class="feature-shot">
+                    <img src="img/mockups/09_apariencia.webp" width="600" height="1067" alt="Pro Fitness Glass - Personalización Liquid Glass con modos Claro, Oscuro, OLED y acentos de color" loading="lazy" decoding="async" />
+                    <figcaption>
+                      <strong>Apariencia Liquid Glass</strong>
+                      <span>Modos Sistema, Claro, Oscuro y OLED, temas exclusivos (Ocean, Desert) y acentos de color.</span>
+                    </figcaption>
+                  </figure>
                 </div>
               </div>
             </div>
