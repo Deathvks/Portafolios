@@ -755,6 +755,17 @@ img {
   gap: 18px;
 }
 
+.feature-shots--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.feature-subgrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
 .feature-shot {
   margin: 0;
   display: flex;
@@ -770,6 +781,11 @@ img {
   object-fit: cover;
   background-color: #0b1018;
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.feature-shot--light img {
+  aspect-ratio: 660 / 1170;
+  background-color: var(--color-paper-white);
 }
 
 .feature-shot img:hover {
@@ -1224,6 +1240,7 @@ img {
     --card-pad: 32px;
   }
 
+  .feature-subgrid,
   .skills-grid-cards,
   .experience-layout {
     grid-template-columns: 1fr;
@@ -1323,7 +1340,8 @@ img {
     padding: 20px;
   }
 
-  .feature-shots {
+  .feature-shots,
+  .feature-shots--2 {
     grid-template-columns: 1fr;
     max-width: 340px;
     width: 100%;
