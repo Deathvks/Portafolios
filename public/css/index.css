@@ -115,7 +115,7 @@ body {
   background-color: var(--color-sky-tint);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 h1, h2, h3, h4 {
@@ -699,6 +699,7 @@ img {
 /* --- Section Base & Headers --- */
 .section {
   padding: var(--section-gap) 0 0;
+  scroll-margin-top: 8px;
 }
 
 .section-header {
@@ -1055,6 +1056,7 @@ img {
 
 .project-gallery img {
   width: 100%;
+  height: auto;
   border-radius: var(--radius-md);
   object-fit: cover;
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
@@ -1344,6 +1346,10 @@ img {
   :root {
     --section-gap: 72px;
     --card-pad: 32px;
+  }
+
+  .section {
+    scroll-margin-top: 28px;
   }
 
   .feature-subgrid,
