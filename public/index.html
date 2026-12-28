@@ -10,7 +10,20 @@
     content="Dylan Suárez, Dylan Suarez, Dylan Jesús Suárez Falcón, desarrollador web, desarrollador full-stack, desarrollo web, técnico de sistemas, soporte IT, soporte N1, sistemas microinformáticos y redes, React, Angular, Node.js, Express, PHP, Laravel, Java, Spring Boot, Pro Fitness Glass, Canarias, Madrid" />
   <meta name="author" content="Dylan Suárez" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
-  <meta name="theme-color" content="#ebf5ff" />
+  <meta name="theme-color" content="#ebf5ff" id="meta-theme-color" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
+        document.documentElement.dataset.theme = theme;
+        var meta = document.getElementById("meta-theme-color");
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#0b111b" : "#ebf5ff");
+      } catch (e) {}
+    })();
+  </script>
   <link rel="canonical" href="https://portafolio-dylan-f3ea6.web.app/" />
 
   <meta property="og:title" content="Dylan Suárez | Desarrollador Web Full-Stack y Técnico de Sistemas IT" />
@@ -107,7 +120,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Inter:wght@500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
     crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <link rel="stylesheet" href="css/index.css?v=20261227" />
+  <link rel="stylesheet" href="css/index.css?v=20261228" />
   <link rel="icon" href="img/fotocv.jpg" type="image/jpeg" />
   <title>Dylan Suárez | Desarrollador Web Full-Stack y Técnico de Sistemas IT</title>
 </head>
@@ -137,33 +150,39 @@
         </div>
       </div>
 
-      <div class="cv-dropdown nav-cta" id="cv-dropdown">
-        <button type="button" class="btn-primary btn-primary--sm cv-dropdown-trigger" id="cv-dropdown-trigger" aria-expanded="false" aria-haspopup="true" aria-controls="cv-dropdown-menu">
-          <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
-          Descargar CV
-          <i class="fa-solid fa-chevron-down cv-chevron" aria-hidden="true"></i>
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Activar modo oscuro" title="Activar modo oscuro" aria-pressed="false">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
         </button>
-        <div class="cv-dropdown-menu" id="cv-dropdown-menu" role="menu">
-          <a href="pdf/CV-Dylan-Suarez-Desarrollo.pdf" download class="cv-dropdown-item" role="menuitem">
-            <span class="cv-item-icon"><i class="fa-solid fa-code" aria-hidden="true"></i></span>
-            <span class="cv-item-text">
-              <strong>Desarrollo Full-Stack</strong>
-              <small>React, Angular, Node.js, PHP, Java</small>
-            </span>
-          </a>
-          <a href="pdf/CV-Dylan-Suarez-Sistemas.pdf" download class="cv-dropdown-item" role="menuitem">
-            <span class="cv-item-icon"><i class="fa-solid fa-headset" aria-hidden="true"></i></span>
-            <span class="cv-item-text">
-              <strong>Sistemas y Soporte IT</strong>
-              <small>Soporte N1, hardware, software y redes</small>
-            </span>
-          </a>
-        </div>
-      </div>
 
-      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">
-        <i class="fa-solid fa-bars" aria-hidden="true"></i>
-      </button>
+        <div class="cv-dropdown nav-cta" id="cv-dropdown">
+          <button type="button" class="btn-primary btn-primary--sm cv-dropdown-trigger" id="cv-dropdown-trigger" aria-expanded="false" aria-haspopup="true" aria-controls="cv-dropdown-menu">
+            <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
+            Descargar CV
+            <i class="fa-solid fa-chevron-down cv-chevron" aria-hidden="true"></i>
+          </button>
+          <div class="cv-dropdown-menu" id="cv-dropdown-menu" role="menu">
+            <a href="pdf/CV-Dylan-Suarez-Desarrollo.pdf" download class="cv-dropdown-item" role="menuitem">
+              <span class="cv-item-icon"><i class="fa-solid fa-code" aria-hidden="true"></i></span>
+              <span class="cv-item-text">
+                <strong>Desarrollo Full-Stack</strong>
+                <small>React, Angular, Node.js, PHP, Java</small>
+              </span>
+            </a>
+            <a href="pdf/CV-Dylan-Suarez-Sistemas.pdf" download class="cv-dropdown-item" role="menuitem">
+              <span class="cv-item-icon"><i class="fa-solid fa-headset" aria-hidden="true"></i></span>
+              <span class="cv-item-text">
+                <strong>Sistemas y Soporte IT</strong>
+                <small>Soporte N1, hardware, software y redes</small>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
     </div>
   </nav>
 
@@ -990,7 +1009,7 @@
     </div>
   </footer>
 
-  <script src="js/index.js?v=20261224"></script>
+  <script src="js/index.js?v=20261228"></script>
 </body>
 
 </html>

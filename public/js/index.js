@@ -1,4 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
+  initThemeToggle();
   initStickyNav();
   initMobileMenu();
   initCvDropdown();
@@ -6,6 +7,75 @@ document.addEventListener("DOMContentLoaded", () => {
   initAccordions();
   initPhoneCopy();
 });
+
+// --- Light / Dark theme toggle with localStorage + OS preference ---
+function initThemeToggle() {
+  const toggle = document.getElementById("theme-toggle");
+  const metaTheme = document.getElementById("meta-theme-color");
+  const root = document.documentElement;
+  const media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+
+  const applyTheme = (theme, animate = false) => {
+    if (animate) {
+      root.classList.add("theme-transition");
+      clearTimeout(applyTheme._timer);
+      applyTheme._timer = setTimeout(() => root.classList.remove("theme-transition"), 320);
+    }
+
+    root.dataset.theme = theme;
+
+    if (metaTheme) {
+      metaTheme.setAttribute("content", theme === "dark" ? "#0b111b" : "#ebf5ff");
+    }
+
+    if (toggle) {
+      const isDark = theme === "dark";
+      const label = isDark ? "Activar modo claro" : "Activar modo oscuro";
+      toggle.setAttribute("aria-label", label);
+      toggle.setAttribute("title", label);
+      toggle.setAttribute("aria-pressed", String(isDark));
+      const icon = toggle.querySelector("i");
+      if (icon) {
+        icon.classList.toggle("fa-moon", !isDark);
+        icon.classList.toggle("fa-sun", isDark);
+      }
+    }
+  };
+
+  const getSavedTheme = () => {
+    try {
+      const saved = localStorage.getItem("theme");
+      return saved === "dark" || saved === "light" ? saved : null;
+    } catch {
+      return null;
+    }
+  };
+
+  const initialTheme =
+    root.dataset.theme === "dark" || root.dataset.theme === "light"
+      ? root.dataset.theme
+      : getSavedTheme() || (media && media.matches ? "dark" : "light");
+
+  applyTheme(initialTheme, false);
+
+  if (toggle) {
+    toggle.addEventListener("click", () => {
+      const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
+      try {
+        localStorage.setItem("theme", nextTheme);
+      } catch {}
+      applyTheme(nextTheme, true);
+    });
+  }
+
+  if (media && media.addEventListener) {
+    media.addEventListener("change", (event) => {
+      if (!getSavedTheme()) {
+        applyTheme(event.matches ? "dark" : "light", true);
+      }
+    });
+  }
+}
 
 // --- Hide header on scroll down, reveal on scroll up + active section ---
 function initStickyNav() {
