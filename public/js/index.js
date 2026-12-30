@@ -1,35 +1,52 @@
 document.addEventListener("DOMContentLoaded", () => {
   initThemeToggle();
   initStickyNav();
+  initScrollspy();
   initMobileMenu();
   initCvDropdown();
   initScrollAnimations();
-  initAccordions();
   initPhoneCopy();
 });
 
-// --- Light / Dark theme toggle with localStorage + OS preference ---
+// --- Two-state over three-state color scheme toggle synced with <meta name="color-scheme"> ---
 function initThemeToggle() {
   const toggle = document.getElementById("theme-toggle");
+  const metaScheme = document.querySelector('meta[name="color-scheme"]');
   const metaTheme = document.getElementById("meta-theme-color");
   const root = document.documentElement;
   const media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  const STORAGE_KEY = "color-scheme";
 
-  const applyTheme = (theme, animate = false) => {
+  const getSavedScheme = () => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      return saved === "dark" || saved === "light" ? saved : null;
+    } catch {
+      return null;
+    }
+  };
+
+  const getSystemTheme = () => (media && media.matches ? "dark" : "light");
+
+  const getResolvedTheme = (scheme) =>
+    scheme === "dark" || scheme === "light" ? scheme : getSystemTheme();
+
+  const applyScheme = (scheme, animate = false) => {
     if (animate) {
       root.classList.add("theme-transition");
-      clearTimeout(applyTheme._timer);
-      applyTheme._timer = setTimeout(() => root.classList.remove("theme-transition"), 320);
+      clearTimeout(applyScheme._timer);
+      applyScheme._timer = setTimeout(() => root.classList.remove("theme-transition"), 300);
     }
 
-    root.dataset.theme = theme;
+    const effectiveScheme = scheme === "dark" || scheme === "light" ? scheme : "light dark";
+    if (metaScheme) metaScheme.content = effectiveScheme;
 
+    const isDark = getResolvedTheme(effectiveScheme) === "dark";
     if (metaTheme) {
-      metaTheme.setAttribute("content", theme === "dark" ? "#0b111b" : "#ebf5ff");
+      metaTheme.setAttribute("content", isDark ? "#0b111b" : "#ebf5ff");
     }
 
     if (toggle) {
-      const isDark = theme === "dark";
       const label = isDark ? "Activar modo claro" : "Activar modo oscuro";
       toggle.setAttribute("aria-label", label);
       toggle.setAttribute("title", label);
@@ -42,46 +59,47 @@ function initThemeToggle() {
     }
   };
 
-  const getSavedTheme = () => {
-    try {
-      const saved = localStorage.getItem("theme");
-      return saved === "dark" || saved === "light" ? saved : null;
-    } catch {
-      return null;
-    }
-  };
-
-  const initialTheme =
-    root.dataset.theme === "dark" || root.dataset.theme === "light"
-      ? root.dataset.theme
-      : getSavedTheme() || (media && media.matches ? "dark" : "light");
-
-  applyTheme(initialTheme, false);
+  const currentMeta = metaScheme ? metaScheme.content : null;
+  applyScheme(getSavedScheme() || currentMeta || "light dark", false);
 
   if (toggle) {
     toggle.addEventListener("click", () => {
-      const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
+      const currentScheme = metaScheme ? metaScheme.content : "light dark";
+      const target = getResolvedTheme(currentScheme) === "dark" ? "light" : "dark";
+      const nextScheme = target === getSystemTheme() ? "light dark" : target;
+
       try {
-        localStorage.setItem("theme", nextTheme);
+        if (nextScheme === "light dark") {
+          localStorage.removeItem(STORAGE_KEY);
+        } else {
+          localStorage.setItem(STORAGE_KEY, nextScheme);
+        }
       } catch {}
-      applyTheme(nextTheme, true);
+
+      applyScheme(nextScheme, true);
     });
   }
 
   if (media && media.addEventListener) {
-    media.addEventListener("change", (event) => {
-      if (!getSavedTheme()) {
-        applyTheme(event.matches ? "dark" : "light", true);
+    media.addEventListener("change", () => {
+      const activeScheme = metaScheme ? metaScheme.content : "light dark";
+      if (activeScheme === "light dark") {
+        applyScheme("light dark", true);
       }
     });
   }
+
+  window.addEventListener("storage", (event) => {
+    if (event.key === STORAGE_KEY || event.key === null) {
+      const next = event.newValue === "dark" || event.newValue === "light" ? event.newValue : "light dark";
+      applyScheme(next, true);
+    }
+  });
 }
 
-// --- Hide header on scroll down, reveal on scroll up + active section ---
+// --- Hide header on scroll down, reveal on scroll up ---
 function initStickyNav() {
   const nav = document.getElementById("site-nav");
-  const links = document.querySelectorAll(".nav-link");
-  const sections = document.querySelectorAll("main section[id]");
   const cvDropdown = document.getElementById("cv-dropdown");
   const mobileMenu = document.getElementById("nav-links");
 
@@ -108,21 +126,52 @@ function initStickyNav() {
     }
 
     lastScrollY = currentY;
-
-    let currentId = "";
-    sections.forEach((section) => {
-      if (currentY >= section.offsetTop - window.innerHeight * 0.35) {
-        currentId = section.id;
-      }
-    });
-
-    links.forEach((link) => {
-      link.classList.toggle("active", link.getAttribute("href") === `#${currentId}`);
-    });
   };
 
   window.addEventListener("scroll", update, { passive: true });
   update();
+}
+
+// --- Modern CSS scroll-target-group scrollspy with IntersectionObserver fallback ---
+function initScrollspy() {
+  const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+  if (navLinks.length === 0) return;
+
+  if (typeof CSS !== "undefined" && CSS.supports && CSS.supports("scroll-target-group: auto")) {
+    const syncAriaCurrent = () => {
+      const currentLink = document.querySelector('.nav-links a:target-current');
+      navLinks.forEach((link) => {
+        link.setAttribute("aria-current", link === currentLink ? "true" : "false");
+      });
+    };
+    syncAriaCurrent();
+    document.addEventListener("scrollend", syncAriaCurrent, { passive: true });
+    return;
+  }
+
+  const sections = document.querySelectorAll("main section[id]");
+  if (sections.length === 0 || !("IntersectionObserver" in window)) return;
+
+  const setActiveById = (id) => {
+    navLinks.forEach((link) => {
+      const isActive = link.getAttribute("href") === `#${id}`;
+      link.classList.toggle("target-current", isActive);
+      link.setAttribute("aria-current", isActive ? "true" : "false");
+    });
+  };
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          setActiveById(entry.target.id);
+        }
+      });
+    },
+    { rootMargin: "-40% 0px -55% 0px", threshold: 0 }
+  );
+
+  sections.forEach((section) => observer.observe(section));
 }
 
 // --- Responsive mobile menu ---
@@ -230,21 +279,6 @@ function initScrollAnimations() {
     } else {
       observer.observe(section);
     }
-  });
-}
-
-// --- Smooth FAQ-style accordions (grid-template-rows transition) ---
-function initAccordions() {
-  const items = document.querySelectorAll(".accordion-item");
-  items.forEach((item) => {
-    const trigger = item.querySelector(".accordion-trigger");
-    if (!trigger) return;
-
-    trigger.addEventListener("click", () => {
-      const willOpen = !item.classList.contains("open");
-      item.classList.toggle("open", willOpen);
-      trigger.setAttribute("aria-expanded", String(willOpen));
-    });
   });
 }
 

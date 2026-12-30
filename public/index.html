@@ -10,20 +10,10 @@
     content="Dylan Suárez, Dylan Suarez, Dylan Jesús Suárez Falcón, desarrollador web, desarrollador full-stack, desarrollo web, técnico de sistemas, soporte IT, soporte N1, sistemas microinformáticos y redes, React, Angular, Node.js, Express, PHP, Laravel, Java, Spring Boot, Pro Fitness Glass, Canarias, Madrid" />
   <meta name="author" content="Dylan Suárez" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="theme-color" content="#ebf5ff" id="meta-theme-color" />
   <meta name="color-scheme" content="light dark" />
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem("theme");
-        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-        var theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
-        document.documentElement.dataset.theme = theme;
-        var meta = document.getElementById("meta-theme-color");
-        if (meta) meta.setAttribute("content", theme === "dark" ? "#0b111b" : "#ebf5ff");
-      } catch (e) {}
-    })();
-  </script>
+  <script src="js/theme-init.js?v=20261230b"></script>
   <link rel="canonical" href="https://portafolio-dylan-f3ea6.web.app/" />
 
   <meta property="og:title" content="Dylan Suárez | Desarrollador Web Full-Stack y Técnico de Sistemas IT" />
@@ -119,8 +109,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Inter:wght@500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI"
     crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <link rel="stylesheet" href="css/index.css?v=20261228b" />
+  <link rel="stylesheet" href="css/index.css?v=20261230c" />
   <link rel="icon" href="img/fotocv.jpg" type="image/jpeg" />
   <title>Dylan Suárez | Desarrollador Web Full-Stack y Técnico de Sistemas IT</title>
 </head>
@@ -187,7 +178,7 @@
   </nav>
 
   <!-- Hero (centered daylight stack) -->
-  <header id="inicio" class="hero">
+  <header id="inicio" class="hero" tabindex="-1">
     <div class="container hero-inner">
       <span class="hero-badge">
         <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
@@ -202,11 +193,14 @@
 
       <div class="hero-portrait-frame">
         <div class="hero-portrait-inner">
-          <img src="img/fotocv.jpg"
-            width="998" height="1008"
+        <picture>
+          <source srcset="img/fotocv.avif" type="image/avif" />
+          <img src="img/fotocv.webp"
+            width="420" height="424"
             alt="Dylan Suárez, Desarrollador Web Full-Stack y Técnico de Sistemas y Soporte IT"
             class="photo-cv"
             fetchpriority="high" />
+        </picture>
         </div>
       </div>
 
@@ -281,7 +275,7 @@
 
   <main>
     <!-- Projects -->
-    <section id="proyectos" class="section fade-in-section">
+    <section id="proyectos" class="section fade-in-section" tabindex="-1">
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">Trabajo seleccionado</span>
@@ -432,83 +426,71 @@
               </div>
 
               <div class="accordion-list">
-                <div class="accordion-item open">
-                  <button type="button" class="accordion-trigger" aria-expanded="true">
+                <details class="accordion-item" open>
+                  <summary class="accordion-trigger">
                     <span>Desarrollo móvil multiplataforma (Capacitor y Expo)</span>
                     <span class="accordion-icon" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
-                  </button>
-                  <div class="accordion-panel">
-                    <div class="accordion-panel-inner">
-                      <p>Adaptación de la aplicación web en React a entorno móvil mediante <strong>Capacitor</strong> (compilación nativa Android, puente con cámara, geolocalización, notificaciones locales Push y Google Auth nativo) y versión móvil desarrollada con <strong>Expo</strong> para ampliar la experiencia nativa en dispositivos móviles.</p>
-                    </div>
+                  </summary>
+                  <div class="accordion-panel-inner">
+                    <p>Adaptación de la aplicación web en React a entorno móvil mediante <strong>Capacitor</strong> (compilación nativa Android, puente con cámara, geolocalización, notificaciones locales Push y Google Auth nativo) y versión móvil desarrollada con <strong>Expo</strong> para ampliar la experiencia nativa en dispositivos móviles.</p>
                   </div>
-                </div>
+                </details>
 
-                <div class="accordion-item">
-                  <button type="button" class="accordion-trigger" aria-expanded="false">
+                <details class="accordion-item">
+                  <summary class="accordion-trigger">
                     <span>Puesta en producción, soporte y piloto comercial</span>
                     <span class="accordion-icon" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
-                  </button>
-                  <div class="accordion-panel">
-                    <div class="accordion-panel-inner">
-                      <p>Diseño, desarrollo y despliegue completos en <strong>profitnessglass.es</strong>, gestionando el ciclo integral del producto, el soporte a usuarios y la captación de gimnasios y entrenadores para un piloto de colaboradores.</p>
-                    </div>
+                  </summary>
+                  <div class="accordion-panel-inner">
+                    <p>Diseño, desarrollo y despliegue completos en <strong>profitnessglass.es</strong>, gestionando el ciclo integral del producto, el soporte a usuarios y la captación de gimnasios y entrenadores para un piloto de colaboradores.</p>
                   </div>
-                </div>
+                </details>
 
-                <div class="accordion-item">
-                  <button type="button" class="accordion-trigger" aria-expanded="false">
+                <details class="accordion-item">
+                  <summary class="accordion-trigger">
                     <span>Integración de IA generativa y moderación con TensorFlow</span>
                     <span class="accordion-icon" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
-                  </button>
-                  <div class="accordion-panel">
-                    <div class="accordion-panel-inner">
-                      <p>Uso del SDK de Google Generative AI (Gemini) para generar rutinas y analizar comidas, calorías y macronutrientes personalizados. En paralelo, TensorFlow.js junto con NSFW.js analiza los buffers de las imágenes subidas en tiempo real para bloquear contenido explícito antes de guardarlo en el servidor.</p>
-                    </div>
+                  </summary>
+                  <div class="accordion-panel-inner">
+                    <p>Uso del SDK de Google Generative AI (Gemini) para generar rutinas y analizar comidas, calorías y macronutrientes personalizados. En paralelo, TensorFlow.js junto con NSFW.js analiza los buffers de las imágenes subidas en tiempo real para bloquear contenido explícito antes de guardarlo en el servidor.</p>
                   </div>
-                </div>
+                </details>
 
-                <div class="accordion-item">
-                  <button type="button" class="accordion-trigger" aria-expanded="false">
+                <details class="accordion-item">
+                  <summary class="accordion-trigger">
                     <span>Sincronización en tiempo real y modo offline</span>
                     <span class="accordion-icon" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
-                  </button>
-                  <div class="accordion-panel">
-                    <div class="accordion-panel-inner">
-                      <p>WebSockets (Socket.io) para actualizar al instante el feed social y los estados de los Squads, combinados con estrategias PWA (Workbox) que permiten registrar entrenamientos sin conexión y sincronizarlos automáticamente al recuperar la señal.</p>
-                    </div>
+                  </summary>
+                  <div class="accordion-panel-inner">
+                    <p>WebSockets (Socket.io) para actualizar al instante el feed social y los estados de los Squads, combinados con estrategias PWA (Workbox) que permiten registrar entrenamientos sin conexión y sincronizarlos automáticamente al recuperar la señal.</p>
                   </div>
-                </div>
+                </details>
 
-                <div class="accordion-item">
-                  <button type="button" class="accordion-trigger" aria-expanded="false">
+                <details class="accordion-item">
+                  <summary class="accordion-trigger">
                     <span>Arquitectura de base de datos relacional y seguridad 2FA</span>
                     <span class="accordion-icon" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
-                  </button>
-                  <div class="accordion-panel">
-                    <div class="accordion-panel-inner">
-                      <p>Diseño con Sequelize ORM para relacionar decenas de tablas (rutinas, series, superseries, sobrecarga progresiva, cardio, 1RM y macros diarios), protegido con autenticación JWT y doble factor (TOTP) con speakeasy y códigos QR.</p>
-                    </div>
+                  </summary>
+                  <div class="accordion-panel-inner">
+                    <p>Diseño con Sequelize ORM para relacionar decenas de tablas (rutinas, series, superseries, sobrecarga progresiva, cardio, 1RM y macros diarios), protegido con autenticación JWT y doble factor (TOTP) con speakeasy y códigos QR.</p>
                   </div>
-                </div>
+                </details>
 
-                <div class="accordion-item">
-                  <button type="button" class="accordion-trigger" aria-expanded="false">
+                <details class="accordion-item">
+                  <summary class="accordion-trigger">
                     <span>Exportación a imagen, pipeline WebP y vídeo programático</span>
                     <span class="accordion-icon" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
-                  </button>
-                  <div class="accordion-panel">
-                    <div class="accordion-panel-inner">
-                      <p>Renderizado de componentes React a PNG (html-to-image) para compartir logros con la Web Share API, pipeline en Node.js con Sharp para compresión automática a WebP, e integración experimental con Remotion para generar vídeos dinámicos basados en métricas de entrenamiento.</p>
-                    </div>
+                  </summary>
+                  <div class="accordion-panel-inner">
+                    <p>Renderizado de componentes React a PNG (html-to-image) para compartir logros con la Web Share API, pipeline en Node.js con Sharp para compresión automática a WebP, e integración experimental con Remotion para generar vídeos dinámicos basados en métricas de entrenamiento.</p>
                   </div>
-                </div>
+                </details>
               </div>
             </div>
           </article>
 
           <!-- NexoFlow -->
-          <article class="paper-card project-card project-card--featured">
+          <article class="paper-card project-card project-card--featured defer-render">
             <div class="project-header">
               <div class="project-heading">
                 <h2 class="project-title">NexoFlow</h2>
@@ -549,21 +531,21 @@
                 </div>
                 <div class="feature-shots">
                   <figure class="feature-shot feature-shot--light">
-                    <img src="img/nexoflow/01_resumen_financiero.jpg?v=20261227b" width="660" height="1170" alt="NexoFlow - Resumen financiero con saldo real sincronizado en BBVA y Trade Republic" loading="lazy" decoding="async" />
+                    <img src="img/nexoflow/01_resumen_financiero.webp" width="660" height="1170" alt="NexoFlow - Resumen financiero con saldo real sincronizado en BBVA y Trade Republic" loading="lazy" decoding="async" />
                     <figcaption>
                       <strong>Resumen financiero</strong>
                       <span>Saldo real sincronizado con BBVA y Trade Republic, margen libre para gastos propios e intereses diarios.</span>
                     </figcaption>
                   </figure>
                   <figure class="feature-shot feature-shot--light">
-                    <img src="img/nexoflow/02_balance_mensual.jpg?v=20261227b" width="660" height="1170" alt="NexoFlow - Balance mensual con gráfico circular por categorías" loading="lazy" decoding="async" />
+                    <img src="img/nexoflow/02_balance_mensual.webp" width="660" height="1170" alt="NexoFlow - Balance mensual con gráfico circular por categorías" loading="lazy" decoding="async" />
                     <figcaption>
                       <strong>Balance del mes</strong>
                       <span>Gráfico circular con pesos reales entre suscripciones, cuotas, gasolina, otros gastos y saldo disponible.</span>
                     </figcaption>
                   </figure>
                   <figure class="feature-shot feature-shot--light">
-                    <img src="img/nexoflow/07_prevision_futura.jpg?v=20261227b" width="660" height="1170" alt="NexoFlow - Previsión futura de cierre mensual" loading="lazy" decoding="async" />
+                    <img src="img/nexoflow/07_prevision_futura.webp" width="660" height="1170" alt="NexoFlow - Previsión futura de cierre mensual" loading="lazy" decoding="async" />
                     <figcaption>
                       <strong>Previsión futura</strong>
                       <span>Cierre estimado del próximo mes descontando suscripciones, cuotas y gasolina antes de cobrar.</span>
@@ -580,14 +562,14 @@
                   </div>
                   <div class="feature-shots feature-shots--2">
                     <figure class="feature-shot feature-shot--light">
-                      <img src="img/nexoflow/03_movimientos.jpg?v=20261227b" width="660" height="1170" alt="NexoFlow - Panel diario de movimientos y sincronización bancaria" loading="lazy" decoding="async" />
+                      <img src="img/nexoflow/03_movimientos.webp" width="660" height="1170" alt="NexoFlow - Panel diario de movimientos y sincronización bancaria" loading="lazy" decoding="async" />
                       <figcaption>
                         <strong>Movimientos</strong>
                         <span>Añade gastos, ingresos o suscripciones en un toque y sincroniza tus bancos desde un solo panel.</span>
                       </figcaption>
                     </figure>
                     <figure class="feature-shot feature-shot--light">
-                      <img src="img/nexoflow/04_calendario_3d.jpg?v=20261227b" width="660" height="1170" alt="NexoFlow - Calendario 3D de espiral metálica con suscripciones y cuotas" loading="lazy" decoding="async" />
+                      <img src="img/nexoflow/04_calendario_3d.webp" width="660" height="1170" alt="NexoFlow - Calendario 3D de espiral metálica con suscripciones y cuotas" loading="lazy" decoding="async" />
                       <figcaption>
                         <strong>Calendario 3D</strong>
                         <span>Espiral metálica interactiva con logos reales, total mensual, toggle de cuotas y estado día a día.</span>
@@ -603,14 +585,14 @@
                   </div>
                   <div class="feature-shots feature-shots--2">
                     <figure class="feature-shot feature-shot--light">
-                      <img src="img/nexoflow/05_plan_analisis.jpg?v=20261227b" width="660" height="1170" alt="NexoFlow - Plan y análisis con puntuación de salud financiera y metas de ahorro" loading="lazy" decoding="async" />
+                      <img src="img/nexoflow/05_plan_analisis.webp" width="660" height="1170" alt="NexoFlow - Plan y análisis con puntuación de salud financiera y metas de ahorro" loading="lazy" decoding="async" />
                       <figcaption>
                         <strong>Plan y análisis</strong>
                         <span>Salud financiera en tiempo real, metas personalizadas, ahorro mensual fijado y saldo previsto al cierre.</span>
                       </figcaption>
                     </figure>
                     <figure class="feature-shot feature-shot--light">
-                      <img src="img/nexoflow/06_inversion_directo.jpg?v=20261227b" width="660" height="1170" alt="NexoFlow - Inversión en directo con radar de descuentos y seguidos" loading="lazy" decoding="async" />
+                      <img src="img/nexoflow/06_inversion_directo.webp" width="660" height="1170" alt="NexoFlow - Inversión en directo con radar de descuentos y seguidos" loading="lazy" decoding="async" />
                       <figcaption>
                         <strong>Inversión en directo</strong>
                         <span>Cripto 24/7, ETFs y acciones con estado real de mercado, favoritos y cálculo de cuánto invertir al mes.</span>
@@ -628,71 +610,61 @@
               </div>
 
               <div class="accordion-list">
-                <div class="accordion-item open">
-                  <button type="button" class="accordion-trigger" aria-expanded="true">
+                <details class="accordion-item" open>
+                  <summary class="accordion-trigger">
                     <span>Arquitectura Edge con 3 Cloudflare Workers (KV y Cron)</span>
                     <span class="accordion-icon" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
-                  </button>
-                  <div class="accordion-panel">
-                    <div class="accordion-panel-inner">
-                      <p>Separación en tres workers independientes: <strong>bank-worker</strong> (proxy PSD2, normalización y sincronización programada), <strong>market-worker</strong> (datos de Yahoo Finance, CoinPaprika y Coinbase con caché <code>caches.default</code> en el edge para respetar el límite de subrequests) y <strong>push-worker</strong> (registro y envío de notificaciones Web Push con KV).</p>
-                    </div>
+                  </summary>
+                  <div class="accordion-panel-inner">
+                    <p>Separación en tres workers independientes: <strong>bank-worker</strong> (proxy PSD2, normalización y sincronización programada), <strong>market-worker</strong> (datos de Yahoo Finance, CoinPaprika y Coinbase con caché <code>caches.default</code> en el edge para respetar el límite de subrequests) y <strong>push-worker</strong> (registro y envío de notificaciones Web Push con KV).</p>
                   </div>
-                </div>
+                </details>
 
-                <div class="accordion-item">
-                  <button type="button" class="accordion-trigger" aria-expanded="false">
+                <details class="accordion-item">
+                  <summary class="accordion-trigger">
                     <span>Open Banking (PSD2) y conciliación bancaria inteligente</span>
                     <span class="accordion-icon" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
-                  </button>
-                  <div class="accordion-panel">
-                    <div class="accordion-panel-inner">
-                      <p>Sincronización automática y manual con cuentas como <strong>BBVA</strong> y <strong>Trade Republic</strong> (incluyendo cálculo diario de intereses devengados), vinculación de cargos con cuotas pendientes, limpieza en dos pasos de duplicados y traspasos internos, protección de ediciones manuales e importación adicional desde extractos y PDF.</p>
-                    </div>
+                  </summary>
+                  <div class="accordion-panel-inner">
+                    <p>Sincronización automática y manual con cuentas como <strong>BBVA</strong> y <strong>Trade Republic</strong> (incluyendo cálculo diario de intereses devengados), vinculación de cargos con cuotas pendientes, limpieza en dos pasos de duplicados y traspasos internos, protección de ediciones manuales e importación adicional desde extractos y PDF.</p>
                   </div>
-                </div>
+                </details>
 
-                <div class="accordion-item">
-                  <button type="button" class="accordion-trigger" aria-expanded="false">
+                <details class="accordion-item">
+                  <summary class="accordion-trigger">
                     <span>Mercados en directo y radar estadístico sin falsos positivos</span>
                     <span class="accordion-icon" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
-                  </button>
-                  <div class="accordion-panel">
-                    <div class="accordion-panel-inner">
-                      <p>Streaming sub-segundo vía WebSocket de Coinbase en EUR, gráfica interactiva (<code>1D</code> a <code>Máx</code>) comparando contra el cierre oficial anterior (<code>chartPreviousClose</code>) con medias <code>MA50</code>/<code>MA200</code>, y radar basado en <code>RSI(14)</code>, <code>SMA50</code> y rachas bajistas que bloquea explícitamente activos que suben en los últimos 7 días.</p>
-                    </div>
+                  </summary>
+                  <div class="accordion-panel-inner">
+                    <p>Streaming sub-segundo vía WebSocket de Coinbase en EUR, gráfica interactiva (<code>1D</code> a <code>Máx</code>) comparando contra el cierre oficial anterior (<code>chartPreviousClose</code>) con medias <code>MA50</code>/<code>MA200</code>, y radar basado en <code>RSI(14)</code>, <code>SMA50</code> y rachas bajistas que bloquea explícitamente activos que suben en los últimos 7 días.</p>
                   </div>
-                </div>
+                </details>
 
-                <div class="accordion-item">
-                  <button type="button" class="accordion-trigger" aria-expanded="false">
+                <details class="accordion-item">
+                  <summary class="accordion-trigger">
                     <span>Seguridad estricta, CSP y cifrado extremo a extremo (E2EE)</span>
                     <span class="accordion-icon" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
-                  </button>
-                  <div class="accordion-panel">
-                    <div class="accordion-panel-inner">
-                      <p>Content-Security-Policy estricta (<code>script-src-attr 'none'</code>), renderizado seguro sin <code>innerHTML</code> en los módulos de mercado, banca y calendario 3D, cifrado <strong>E2EE</strong> opcional en cliente para copias de seguridad y datos sensibles, y reglas de Firestore por usuario protegidas con App Check.</p>
-                    </div>
+                  </summary>
+                  <div class="accordion-panel-inner">
+                    <p>Content-Security-Policy estricta (<code>script-src-attr 'none'</code>), renderizado seguro sin <code>innerHTML</code> en los módulos de mercado, banca y calendario 3D, cifrado <strong>E2EE</strong> opcional en cliente para copias de seguridad y datos sensibles, y reglas de Firestore por usuario protegidas con App Check.</p>
                   </div>
-                </div>
+                </details>
 
-                <div class="accordion-item">
-                  <button type="button" class="accordion-trigger" aria-expanded="false">
+                <details class="accordion-item">
+                  <summary class="accordion-trigger">
                     <span>Build PWA sin dependencias, UX móvil y 18 suites de tests</span>
                     <span class="accordion-icon" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
-                  </button>
-                  <div class="accordion-panel">
-                    <div class="accordion-panel-inner">
-                      <p>Script propio en Node (<code>scripts/build-pwa.cjs</code>) que minifica CSS, genera hash de release y actualiza el Service Worker, paleta de comandos <code>Ctrl+K</code>, modo claro/oscuro/sistema y <strong>18 suites automatizadas</strong> en Node nativo cubriendo motor financiero, PSD2, analizador de mercado, E2EE y Web Push.</p>
-                    </div>
+                  </summary>
+                  <div class="accordion-panel-inner">
+                    <p>Script propio en Node (<code>scripts/build-pwa.cjs</code>) que minifica CSS, genera hash de release y actualiza el Service Worker, paleta de comandos <code>Ctrl+K</code>, modo claro/oscuro/sistema y <strong>18 suites automatizadas</strong> en Node nativo cubriendo motor financiero, PSD2, analizador de mercado, E2EE y Web Push.</p>
                   </div>
-                </div>
+                </details>
               </div>
             </div>
           </article>
 
           <!-- AgroSOS -->
-          <article class="paper-card project-card">
+          <article class="paper-card project-card defer-render">
             <div class="project-header">
               <div class="project-heading">
                 <h2 class="project-title">AgroSOS - Plataforma de Gestión Agrícola</h2>
@@ -728,15 +700,15 @@
             </div>
 
             <div class="project-gallery">
-              <img src="img/cap1.png" width="378" height="820" alt="AgroSOS - Panel de gestión agrícola" loading="lazy" decoding="async" />
-              <img src="img/cap2.png" width="376" height="818" alt="AgroSOS - Monitorización de sensores IoT" loading="lazy" decoding="async" />
-              <img src="img/cap3.png" width="377" height="676" alt="AgroSOS - Gestión de parcelas y cultivos" loading="lazy" decoding="async" />
-              <img src="img/cap4.png" width="377" height="824" alt="AgroSOS - Automatización de riego" loading="lazy" decoding="async" />
+              <img src="img/cap1.webp" width="378" height="820" alt="AgroSOS - Panel de gestión agrícola" loading="lazy" decoding="async" />
+              <img src="img/cap2.webp" width="376" height="818" alt="AgroSOS - Monitorización de sensores IoT" loading="lazy" decoding="async" />
+              <img src="img/cap3.webp" width="377" height="676" alt="AgroSOS - Gestión de parcelas y cultivos" loading="lazy" decoding="async" />
+              <img src="img/cap4.webp" width="377" height="824" alt="AgroSOS - Automatización de riego" loading="lazy" decoding="async" />
             </div>
           </article>
 
           <!-- CholoTruck -->
-          <article class="paper-card project-card">
+          <article class="paper-card project-card defer-render">
             <div class="project-header">
               <div class="project-heading">
                 <h2 class="project-title">CholoTruck - Plataforma de Gestión de Flotas</h2>
@@ -773,12 +745,12 @@
             </div>
 
             <div class="project-gallery">
-              <img src="img/cholo_cap2.png" width="421" height="819" alt="CholoTruck - Dashboard de gestión de flotas" loading="lazy" decoding="async" />
-              <img src="img/cholo_cap3.png" width="419" height="816" alt="CholoTruck - Control de vehículos y rutas" loading="lazy" decoding="async" />
-              <img src="img/cholo_cap4.png" width="420" height="821" alt="CholoTruck - Mapas interactivos y logística" loading="lazy" decoding="async" />
-              <img src="img/cholo_cap5.png" width="419" height="820" alt="CholoTruck - Gestión de conductores" loading="lazy" decoding="async" />
-              <img src="img/cholo_cap6.png" width="421" height="820" alt="CholoTruck - Chat y notificaciones en tiempo real" loading="lazy" decoding="async" />
-              <img src="img/cholo_cap7.png" width="422" height="818" alt="CholoTruck - Administración y roles" loading="lazy" decoding="async" />
+              <img src="img/cholo_cap2.webp" width="421" height="819" alt="CholoTruck - Dashboard de gestión de flotas" loading="lazy" decoding="async" />
+              <img src="img/cholo_cap3.webp" width="419" height="816" alt="CholoTruck - Control de vehículos y rutas" loading="lazy" decoding="async" />
+              <img src="img/cholo_cap4.webp" width="420" height="821" alt="CholoTruck - Mapas interactivos y logística" loading="lazy" decoding="async" />
+              <img src="img/cholo_cap5.webp" width="419" height="820" alt="CholoTruck - Gestión de conductores" loading="lazy" decoding="async" />
+              <img src="img/cholo_cap6.webp" width="421" height="820" alt="CholoTruck - Chat y notificaciones en tiempo real" loading="lazy" decoding="async" />
+              <img src="img/cholo_cap7.webp" width="422" height="818" alt="CholoTruck - Administración y roles" loading="lazy" decoding="async" />
             </div>
           </article>
         </div>
@@ -786,7 +758,7 @@
     </section>
 
     <!-- Skills / Competencias -->
-    <section id="aptitudes" class="section fade-in-section">
+    <section id="aptitudes" class="section fade-in-section defer-render" tabindex="-1">
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">Stack y competencias</span>
@@ -878,7 +850,7 @@
     </section>
 
     <!-- Experience & Education -->
-    <section id="experiencia" class="section fade-in-section">
+    <section id="experiencia" class="section fade-in-section defer-render" tabindex="-1">
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">Trayectoria</span>
@@ -968,7 +940,7 @@
     </section>
 
     <!-- CTA Section -->
-    <section id="contacto" class="section fade-in-section">
+    <section id="contacto" class="section fade-in-section defer-render" tabindex="-1">
       <div class="container">
         <div class="cta-card">
           <h2>¿Te ha gustado mi perfil?</h2>
@@ -1010,7 +982,7 @@
     </div>
   </footer>
 
-  <script src="js/index.js?v=20261228"></script>
+  <script src="js/index.js?v=20261230b"></script>
 </body>
 
 </html>
